@@ -267,9 +267,9 @@ See `CHANGELOG.md` file for detailed change history.
 
 ## 📝 Лицензия / License
 
-Этот проект предоставляется "как есть" без каких-либо гарантий.
+Этот проект распространяется под лицензией MIT. Подробности см. в файле [LICENSE](LICENSE).
 
-This project is provided "as is" without any warranties.
+This project is licensed under the MIT License. See the [LICENSE](LICENSE) file for details.
 
 ---
 
