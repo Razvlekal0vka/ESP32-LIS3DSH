@@ -77,7 +77,22 @@ VCC        →    3.3V
 GND        →    GND
 SDA        →    GPIO4
 SCL        →    GPIO5
+SDO/SA0    →    GND или VCC (3.3V)
 ```
+
+**⚠️ ВАЖНО / IMPORTANT:** 
+- **Нога SDO/SA0 ДОЛЖНА быть подключена к GND или VCC (3.3V)!** Без этого подключения датчик может не определяться и не работать.
+- Нога SDO/SA0 определяет I2C адрес датчика:
+  - **SDO/SA0 → GND**: адрес 0x18
+  - **SDO/SA0 → VCC (3.3V)**: адрес 0x19
+- Если SDO/SA0 не подключена, датчик может быть недоступен по I2C шине.
+
+**⚠️ IMPORTANT:**
+- **SDO/SA0 pin MUST be connected to GND or VCC (3.3V)!** Without this connection, the sensor may not be detected and may not work.
+- SDO/SA0 pin determines the I2C address of the sensor:
+  - **SDO/SA0 → GND**: address 0x18
+  - **SDO/SA0 → VCC (3.3V)**: address 0x19
+- If SDO/SA0 is not connected, the sensor may be unavailable on the I2C bus.
 
 **Примечание:** Для других плат ESP32 измените `SDA_PIN` и `SCL_PIN` в скетче.
 
@@ -159,16 +174,20 @@ Graphs update every 50 ms (~20 FPS) and show the last 30 seconds of data.
 ### Проблема: LIS3DSH не найден / Issue: LIS3DSH not found
 
 **Русский:**
-- Проверьте подключение проводов (VCC, GND, SDA, SCL)
+- **⚠️ КРИТИЧНО: Проверьте, что нога SDO/SA0 подключена к GND или VCC (3.3V)!** Без этого подключения датчик не будет работать и не определится по I2C.
+- Проверьте подключение проводов (VCC, GND, SDA, SCL, SDO/SA0)
 - Убедитесь, что используется правильное напряжение (3.3V, не 5V)
 - Проверьте, что SDA и SCL подключены к правильным GPIO пинам
 - Попробуйте добавить подтягивающие резисторы 4.7 кОм к SDA и SCL
+- Если SDO/SA0 подключена к GND, датчик будет на адресе 0x18; если к VCC - на адресе 0x19
 
 **English:**
-- Check wire connections (VCC, GND, SDA, SCL)
+- **⚠️ CRITICAL: Make sure the SDO/SA0 pin is connected to GND or VCC (3.3V)!** Without this connection, the sensor will not work and will not be detected via I2C.
+- Check wire connections (VCC, GND, SDA, SCL, SDO/SA0)
 - Make sure correct voltage is used (3.3V, not 5V)
 - Verify that SDA and SCL are connected to correct GPIO pins
 - Try adding 4.7 kΩ pull-up resistors to SDA and SCL
+- If SDO/SA0 is connected to GND, the sensor will be at address 0x18; if to VCC - at address 0x19
 
 ### Проблема: Графики не обновляются / Issue: Graphs not updating
 

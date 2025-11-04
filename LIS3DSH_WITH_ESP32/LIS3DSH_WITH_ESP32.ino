@@ -166,6 +166,16 @@ void setup() {
     Serial.println("• GND → GND");
     Serial.println("• SDA → GPIO4");
     Serial.println("• SCL → GPIO5");
+    Serial.println("• SDO/SA0 → GND или VCC (3.3V) - ОБЯЗАТЕЛЬНО!");
+    Serial.println("  (SDO/SA0 определяет I2C адрес: GND=0x18, VCC=0x19)");
+    Serial.println("\n[ERROR] Failed to initialize LIS3DSH");
+    Serial.println("Check connections:");
+    Serial.println("• VCC → 3.3V");
+    Serial.println("• GND → GND");
+    Serial.println("• SDA → GPIO4");
+    Serial.println("• SCL → GPIO5");
+    Serial.println("• SDO/SA0 → GND or VCC (3.3V) - REQUIRED!");
+    Serial.println("  (SDO/SA0 determines I2C address: GND=0x18, VCC=0x19)");
     while (true) { delay(1000); }
   }
 
